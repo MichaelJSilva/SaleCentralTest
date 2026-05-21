@@ -1,0 +1,21 @@
+package com.project71.salecentral.di
+
+import com.project71.salecentral.data.local.database.AppDatabase
+import com.project71.salecentral.data.local.database.DataBaseProvider
+import com.project71.salecentral.data.repository.SaleRepositoryImpl
+import com.project71.salecentral.domain.repository.SaleRepository
+import com.project71.salecentral.domain.usecase.InsertSaleUseCase
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.factoryOf
+import org.koin.dsl.bind
+import org.koin.dsl.module
+
+val dataModule = module {
+    single { DataBaseProvider.createDatabase(androidContext()) }
+    single { get<AppDatabase>().saleDao() }
+    single { SaleRepositoryImpl(get()) } bind SaleRepository::class
+}
+
+val domainModule = module {
+    factoryOf(::InsertSaleUseCase)
+}
