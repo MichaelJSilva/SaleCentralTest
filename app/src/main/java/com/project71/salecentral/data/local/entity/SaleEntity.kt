@@ -6,6 +6,9 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "sales")
 data class SaleEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val customerName: String,
+    val productName: String,
+    val quantity: Int,
+    val unitValue: Double,
+    val totalValue: Double,
     val createdAt: Long = System.currentTimeMillis(),
 )

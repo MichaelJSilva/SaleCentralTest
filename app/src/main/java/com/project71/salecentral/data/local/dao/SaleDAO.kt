@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import com.project71.salecentral.data.local.entity.SaleEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SaleDAO {
@@ -12,6 +13,6 @@ interface SaleDAO {
     suspend fun insert(sale: SaleEntity): Long
 
     @Query("SELECT * FROM sales")
-    suspend fun getAllSales() : List<SaleEntity>
+    fun getAllSales(): Flow<List<SaleEntity>>
 
 }
