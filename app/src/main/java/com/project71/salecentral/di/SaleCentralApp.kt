@@ -10,7 +10,7 @@ class SaleCentralApp : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@SaleCentralApp)
-            modules(dataModule,domainModule)
+            modules(dataModule, domainModule, presentationModule)
         }
     }
 }

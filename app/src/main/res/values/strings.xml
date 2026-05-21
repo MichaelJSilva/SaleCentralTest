@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">salecentral</string>
+
+    <string name="home_title">Vendas</string>
+    <string name="home_total_sales_label">Total acumulado</string>
+    <string name="home_new_sale_button">Nova venda</string>
+    <string name="home_orders_section_title">Pedidos Registrados</string>
+    <string name="home_sale_units_format">%1$d unid.</string>
 </resources>
