@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.project71.salecentral.ui.screen.home.HomeScreen
+import com.project71.salecentral.ui.SaleNavigation
 import com.project71.salecentral.ui.theme.SalecentralTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SalecentralTheme {
-                HomeScreen()
+                SaleNavigation()
             }
         }
     }
