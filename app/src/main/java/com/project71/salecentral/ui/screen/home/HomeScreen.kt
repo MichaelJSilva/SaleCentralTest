@@ -2,6 +2,7 @@ package com.project71.salecentral.ui.screen.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,13 +13,19 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,35 +48,64 @@ fun HomeScreen(
     HomeScreenContent(state = state, onNavigateToNewSale = onNavigateToNewSale)
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreenContent(state: HomeScreenState, onNavigateToNewSale: () -> Unit = {}) {
-    Scaffold(modifier = Modifier) { paddingValues ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.home_title)) },
+                navigationIcon = {
+                    IconButton(onClick = {}) {
+                        Icon(
+                            imageVector = Icons.Default.Menu,
+                            contentDescription = stringResource(R.string.home_menu_description),
+                        )
+                    }
+                },
+            )
+        },
+    ) { paddingValues ->
         Column(
             modifier = Modifier
                 .padding(paddingValues)
-                .padding(Spacing.Screen),
+                .padding(horizontal = Spacing.Screen),
             verticalArrangement = Arrangement.spacedBy(Spacing.Item),
         ) {
-            Text(
-                text = stringResource(R.string.home_title),
-                style = MaterialTheme.typography.headlineMedium,
+            TotalSalesCard(
+                total = state.totalSales,
+                salesCount = state.sales.size,
             )
-            TotalSalesCard(total = state.totalSales)
             Button(
                 onClick = onNavigateToNewSale,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(Spacing.ButtonCorner),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                ),
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(Spacing.Item))
                 Text(stringResource(R.string.home_new_sale_button))
             }
             Spacer(modifier = Modifier.height(Spacing.Section))
-            Text(
-                text = stringResource(R.string.home_orders_section_title),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.home_orders_section_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.home_orders_section_filter),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             LazyColumn(modifier = Modifier.padding(vertical = Spacing.Section)) {
                 items(state.sales) { sale ->
                     SingleSaleCard(sale = sale)
@@ -86,21 +122,22 @@ private fun HomeScreenPreview() {
     val sales = listOf(
         Sale(
             id = 1L,
-            customerName = "Maria Silva",
+            customerName = "Maria Costa",
             items = listOf(
                 SaleItem(productName = "Camiseta", quantity = 2, unitValue = 49.9, totalValue = 99.8),
+                SaleItem(productName = "Calça", quantity = 4, unitValue = 20.5, totalValue = 82.0),
             ),
-            totalValue = 99.8,
-            createdAt = 0L,
+            totalValue = 181.8,
+            createdAt = System.currentTimeMillis(),
         ),
         Sale(
             id = 2L,
             customerName = null,
             items = listOf(
-                SaleItem(productName = "Calça", quantity = 1, unitValue = 129.9, totalValue = 129.9),
+                SaleItem(productName = "Tênis", quantity = 1, unitValue = 99.2, totalValue = 99.2),
             ),
-            totalValue = 129.9,
-            createdAt = 0L,
+            totalValue = 99.2,
+            createdAt = System.currentTimeMillis() - 24 * 60 * 60 * 1000L,
         ),
     )
     HomeScreenContent(

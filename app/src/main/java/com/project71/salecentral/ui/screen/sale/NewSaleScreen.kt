@@ -24,6 +24,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -33,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -55,11 +59,24 @@ fun NewSaleScreen(
     onNavigateBack: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val retryActionLabel = stringResource(R.string.new_sale_retry_action)
+    val resources = LocalContext.current.resources
 
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
             when (effect) {
                 NewSaleEffect.NavigateBack -> onNavigateBack()
+                is NewSaleEffect.ShowError -> {
+                    val result = snackbarHostState.showSnackbar(
+                        message = resources.getString(effect.messageRes),
+                        actionLabel = retryActionLabel,
+                        withDismissAction = true,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) {
+                        viewModel.handleIntent(NewSaleScreenIntent.OnSaveClick)
+                    }
+                }
             }
         }
     }
@@ -68,6 +85,7 @@ fun NewSaleScreen(
         state = state,
         onIntent = viewModel::handleIntent,
         onNavigateBack = onNavigateBack,
+        snackbarHostState = snackbarHostState,
     )
 }
 
@@ -77,6 +95,7 @@ fun NewSaleScreenContent(
     state: NewSaleState,
     onIntent: (NewSaleScreenIntent) -> Unit,
     onNavigateBack: () -> Unit,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -94,12 +113,13 @@ fun NewSaleScreenContent(
                 },
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
             OrderTotalBar(
                 orderTotal = state.orderTotal,
                 itemsCount = state.itemsCount,
                 unitsCount = state.unitsCount,
-                isSaveEnabled = state.isSaveEnabled,
+                isSaveEnabled = state.isSaveEnabled && !state.isSaving,
                 onIntent = onIntent,
             )
         },
@@ -255,6 +275,41 @@ private fun NewSaleScreenWithItemsPreview() {
             ),
             onIntent = {},
             onNavigateBack = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun NewSaleScreenErrorPreview() {
+    val items = listOf(
+        SaleItem(productName = "Camiseta", quantity = 2, unitValue = 49.9, totalValue = 99.8),
+        SaleItem(productName = "Calça jeans", quantity = 1, unitValue = 189.9, totalValue = 189.9),
+    )
+    SalecentralTheme {
+        val snackbarHostState = remember { SnackbarHostState() }
+        val errorMessage = stringResource(R.string.new_sale_save_error)
+        val retryLabel = stringResource(R.string.new_sale_retry_action)
+        LaunchedEffect(Unit) {
+            snackbarHostState.showSnackbar(
+                message = errorMessage,
+                actionLabel = retryLabel,
+                withDismissAction = true,
+            )
+        }
+        NewSaleScreenContent(
+            state = NewSaleState(
+                customerName = "Maria Silva",
+                items = items,
+                orderTotal = items.sumOf { it.totalValue },
+                itemsCount = items.size,
+                unitsCount = items.sumOf { it.quantity },
+                isSaveEnabled = true,
+                isSaving = false,
+            ),
+            onIntent = {},
+            onNavigateBack = {},
+            snackbarHostState = snackbarHostState,
         )
     }
 }

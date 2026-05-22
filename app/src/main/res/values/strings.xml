@@ -1,12 +1,16 @@
 <resources>
     <string name="app_name">salecentral</string>
 
-    <string name="home_title">Vendas</string>
+    <string name="home_title">Minhas vendas</string>
+    <string name="home_menu_description">Menu</string>
     <string name="home_total_sales_label">Total acumulado</string>
     <string name="home_new_sale_button">Nova venda</string>
-    <string name="home_orders_section_title">Pedidos Registrados</string>
-    <string name="home_sale_units_format">%1$d unid.</string>
-    <string name="home_sale_default_title">Pedido #%1$d</string>
+    <string name="home_orders_section_title">Histórico</string>
+    <string name="home_orders_section_filter">Mais recentes</string>
+    <string name="home_sale_no_customer">Sem cliente</string>
+    <string name="home_sale_units_format">%1$d un.</string>
+    <string name="home_sale_date_today">Hoje</string>
+    <string name="home_sale_date_yesterday">Ontem</string>
 
     <string name="new_sale_title">Nova venda</string>
     <string name="new_sale_back_description">Voltar</string>
@@ -37,4 +41,17 @@
     <string name="new_sale_cancel_button">Cancelar</string>
     <string name="new_sale_save_button">Salvar</string>
     <string name="new_sale_save_icon_description">Salvar venda</string>
+
+    <string name="new_sale_save_error">Não foi possível salvar a venda. Tente novamente.</string>
+    <string name="new_sale_retry_action">Tentar novamente</string>
+
+    <plurals name="home_sale_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
+
+    <plurals name="home_total_sales_count">
+        <item quantity="one">%1$d venda registrada</item>
+        <item quantity="other">%1$d vendas registradas</item>
+    </plurals>
 </resources>

@@ -1,8 +1,10 @@
 package com.project71.salecentral.ui.screen.sale
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.project71.salecentral.R
 import com.project71.salecentral.domain.model.Sale
 import com.project71.salecentral.domain.model.SaleItem
 import com.project71.salecentral.domain.usecase.InsertSaleUseCase
@@ -14,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class NewSaleViewModel(
     private val insertSale: InsertSaleUseCase,
@@ -65,10 +68,16 @@ class NewSaleViewModel(
 
             NewSaleScreenIntent.OnSaveClick -> {
                 val current = _state.value
-                if (!current.isSaveEnabled) return
+                if (!current.isSaveEnabled || current.isSaving) return
+                _state.update { it.copy(isSaving = true) }
                 viewModelScope.launch {
                     insertSale(current.toSale())
-                    _effects.send(NewSaleEffect.NavigateBack)
+                        .onSuccess { _effects.send(NewSaleEffect.NavigateBack) }
+                        .onFailure { throwable ->
+                            Timber.e(throwable, "Failed to insert sale")
+                            _effects.send(NewSaleEffect.ShowError(R.string.new_sale_save_error))
+                        }
+                    _state.update { it.copy(isSaving = false) }
                 }
             }
         }
@@ -77,6 +86,7 @@ class NewSaleViewModel(
 
 sealed interface NewSaleEffect {
     data object NavigateBack : NewSaleEffect
+    data class ShowError(@StringRes val messageRes: Int) : NewSaleEffect
 }
 
 sealed class NewSaleScreenIntent {
@@ -100,6 +110,7 @@ data class NewSaleState(
     val unitsCount: Int = 0,
     val isAddItemEnabled: Boolean = false,
     val isSaveEnabled: Boolean = false,
+    val isSaving: Boolean = false,
 )
 
 @Immutable

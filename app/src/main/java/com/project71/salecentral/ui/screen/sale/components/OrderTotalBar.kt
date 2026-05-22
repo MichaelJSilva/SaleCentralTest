@@ -1,5 +1,7 @@
 package com.project71.salecentral.ui.screen.sale.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,8 +20,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,70 +57,67 @@ fun OrderTotalBar(
         label = "OrderTotalBar.mutedLabel",
     )
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = containerColor,
-    ) {
-        Column(modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.Screen, vertical = Spacing.Item),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.new_sale_order_total_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = animatedCardColor,
-                    )
-                    Text(
-                        text = formatter.format(orderTotal),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = animatedCardColor,
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = stringResource(R.string.new_sale_items_count_format, itemsCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = animatedCardColor,
-                    )
-                    Text(
-                        text = stringResource(R.string.new_sale_units_count_format, unitsCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = animatedCardColor,
-                    )
-                }
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(containerColor)
+                .padding(horizontal = Spacing.Screen, vertical = Spacing.Item),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.new_sale_order_total_label),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = animatedCardColor,
+                )
+                Text(
+                    text = formatter.format(orderTotal),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = animatedCardColor,
+                )
             }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = stringResource(R.string.new_sale_items_count_format, itemsCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = animatedCardColor,
+                )
+                Text(
+                    text = stringResource(R.string.new_sale_units_count_format, unitsCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = animatedCardColor,
+                )
+            }
+        }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.Screen, vertical = Spacing.Item),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Item),
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(horizontal = Spacing.Screen, vertical = Spacing.Item),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Item),
+        ) {
+            OutlinedButton(
+                onClick = { onIntent(NewSaleScreenIntent.OnCancelClick) },
+                modifier = Modifier.weight(1f),
             ) {
-                OutlinedButton(
-                    onClick = { onIntent(NewSaleScreenIntent.OnCancelClick) },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Text(stringResource(R.string.new_sale_cancel_button))
-                }
-                Button(
-                    onClick = { onIntent(NewSaleScreenIntent.OnSaveClick) },
-                    enabled = isSaveEnabled,
-                    modifier = Modifier.weight(1.6f),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Check,
-                        contentDescription = stringResource(R.string.new_sale_save_icon_description),
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(Spacing.Item))
-                    Text(stringResource(R.string.new_sale_save_button))
-                }
+                Text(stringResource(R.string.new_sale_cancel_button))
+            }
+            Button(
+                onClick = { onIntent(NewSaleScreenIntent.OnSaveClick) },
+                enabled = isSaveEnabled,
+                modifier = Modifier.weight(1.6f),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = stringResource(R.string.new_sale_save_icon_description),
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(Spacing.Item))
+                Text(stringResource(R.string.new_sale_save_button))
             }
         }
     }
