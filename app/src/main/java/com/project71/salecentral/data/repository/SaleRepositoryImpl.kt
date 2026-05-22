@@ -11,10 +11,17 @@ import kotlinx.coroutines.flow.map
 class SaleRepositoryImpl(private val dao: SaleDAO) : SaleRepository {
 
     override suspend fun insertSale(sale: Sale): Long {
-        return dao.insert(sale.toEntity())
+        return dao.insertSaleWithItems(
+            sale = sale.toEntity(),
+            items = sale.items.map { it.toEntity() },
+        )
     }
 
     override fun getAllSales(): Flow<List<Sale>> {
-        return dao.getAllSales().map { list -> list.map { it.toDomain() } }
+        return dao.getAllSalesWithItems().map { list -> list.map { it.toDomain() } }
+    }
+
+    override suspend fun getSaleById(id: Long): Sale? {
+        return dao.getSaleWithItemsById(id)?.toDomain()
     }
 }

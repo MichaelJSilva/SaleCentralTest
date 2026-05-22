@@ -1,8 +1,9 @@
 package com.project71.salecentral.domain.model
 
 data class Sale(
-    val productName : String,
-    val quantity: Int,
-    val unitValue: Double,
-    val totalValue: Double
+    val id: Long = 0,
+    val customerName: String?,
+    val items: List<SaleItem>,
+    val totalValue: Double,
+    val createdAt: Long = System.currentTimeMillis(),
 )
