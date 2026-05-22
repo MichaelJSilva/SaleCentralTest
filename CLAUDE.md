@@ -72,7 +72,6 @@ Tema único, claro e escuro automáticos via `MaterialTheme` + `dynamicColor` qu
 ### Componentes
 
 - **TopAppBar**: cada tela tem uma. `CenterAlignedTopAppBar` na home, `TopAppBar` com `navigationIcon = ArrowBack` nas demais.
-- **FAB**: `ExtendedFloatingActionButton` "Nova venda" apenas na home. Em telas internas, ações primárias vão no `BottomAppBar` ou rodapé fixo.
 - **Bottom actions**: Cancelar (`OutlinedButton`) à esquerda, Salvar (`Button` preenchido) à direita. O preenchido ocupa mais flex que o outline (1.6 vs 1).
 - **Adicionar item**: `ModalBottomSheet`, não nova tela nem dialog. Mostra subtotal calculado em tempo real.
 - **Itens do pedido**: `Card` com `tonalElevation = 1.dp`, não `ListItem`, pra dar afford de "objeto editável".
@@ -88,9 +87,29 @@ Tema único, claro e escuro automáticos via `MaterialTheme` + `dynamicColor` qu
 
 ### Cores e tipografia
 
-- Paleta seed: roxo `#6750A4` (gerada pelo Material Theme Builder). Substituir aqui se o time decidir outra cor.
 - Tipografia: default do M3 (`Typography()`). Sem custom fonts no MVP.
 - Espaçamento: múltiplos de 4dp. Padding padrão de tela: 16dp horizontal. Gap entre seções: 16dp. Gap interno: 8dp.
+
+#### Paleta
+
+Paleta custom (teal + lime). Dynamic color **desabilitado por default** em `SalecentralTheme(dynamicColor: Boolean = false)` — a paleta abaixo é a aparência oficial em qualquer versão do Android. Tokens vivem em `ui/theme/Color.kt`, mapeamento em `ui/theme/Theme.kt`. Nunca usar `Color(0xFF...)` direto em Composables — sempre `MaterialTheme.colorScheme.xxx`.
+
+**Acentos:**
+- **Primary `#006A6A`** (teal) — acento principal. `onPrimary = #FFFFFF`.
+- **PrimaryContainer `#6FF7F6`** (ciano "hero") — destaque pra estado ativo. Ex.: `OrderTotalBar` muda pra essa cor quando há itens no pedido, sinalizando progresso.
+- **Tertiary `#4C662B`** (verde lime) + **TertiaryContainer `#D9F76C`** — reservado pra ações tipo FAB/destaque secundário.
+- **SecondaryContainer `#CCE8E7`** — chips, avatares de cards.
+
+**Superfícies (light → quase branco; dark → teal escuro, não preto puro):**
+- `surface` casa com `background` em ambos os modos — não há cor de "fora do device" diferente.
+- Light surface: `#FBFEFE` (quase branco com leve undertone teal). Cards usam `surfaceContainerHighest = #DFE7E6` por padrão do M3, dando hierarquia natural sem precisar elevation.
+- Dark surface: `#112224` (teal escuro confortável, evita o brilho excessivo do preto puro em OLED).
+
+**Estado/utilidade (compartilhados light/dark):**
+- **Error `#B3261E`** — `isError` em TextFields e `onErrorColor = #FFFFFF`.
+- **InverseSurface `#322F35`** + **InverseOnSurface `#F5EFF7`** — usados por Snackbar.
+
+Pra alterar a paleta: editar `Color.kt` (valores) e, se mudar a estrutura semântica, `Theme.kt`. Documentar a intenção da mudança aqui.
 
 ### Acessibilidade
 
@@ -115,6 +134,16 @@ Tema único, claro e escuro automáticos via `MaterialTheme` + `dynamicColor` qu
 ## Código
 
 - Não adicionar comentários ao código.
+
+## Testes
+
+- Testes de `StateFlow` devem usar a biblioteca **Turbine** (`app.cash.turbine`).
+- Funções ou fluxos que possuem mais de um estado possível (ex.: loading, sucesso, erro) devem ter um teste dedicado para cada cenário — nunca cobrir múltiplos estados em um único teste.
+
+### Libs aprovadas para testes
+
+- `app.cash.turbine:turbine` — coleta e asserção de `Flow`/`StateFlow` em testes
+- `org.jetbrains.kotlinx:kotlinx-coroutines-test` — `runTest`, `TestDispatcher`/`StandardTestDispatcher` e controle de tempo virtual para testar coroutines do `viewModelScope`. Use `Dispatchers.setMain(testDispatcher)` no `@Before` (e `resetMain()` no `@After`) pra interceptar o dispatcher Main que ViewModels usam.
 
 ## Dependências (libs)
 
