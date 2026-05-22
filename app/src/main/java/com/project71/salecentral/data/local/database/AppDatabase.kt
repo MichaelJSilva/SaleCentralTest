@@ -9,7 +9,7 @@ import com.project71.salecentral.data.local.entity.SaleItemEntity
 @Database(
     entities = [SaleEntity::class, SaleItemEntity::class],
     version = AppDatabase.VERSION,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun saleDao(): SaleDAO
