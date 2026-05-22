@@ -6,4 +6,35 @@
     <string name="home_new_sale_button">Nova venda</string>
     <string name="home_orders_section_title">Pedidos Registrados</string>
     <string name="home_sale_units_format">%1$d unid.</string>
+    <string name="home_sale_default_title">Pedido #%1$d</string>
+
+    <string name="new_sale_title">Nova venda</string>
+    <string name="new_sale_back_description">Voltar</string>
+
+    <string name="new_sale_customer_label">Cliente</string>
+    <string name="new_sale_customer_optional">Opcional</string>
+
+    <string name="new_sale_product_section_title">Produto</string>
+    <string name="new_sale_product_section_icon_description">Produto</string>
+    <string name="new_sale_items_in_order_format">%1$d itens no pedido</string>
+    <string name="new_sale_product_name_label">Nome do produto</string>
+    <string name="new_sale_quantity_label">Quantidade</string>
+    <string name="new_sale_unit_value_label">Valor unitário</string>
+    <string name="new_sale_item_total_label">TOTAL DO ITEM</string>
+    <string name="new_sale_add_item_button">Incluir</string>
+    <string name="new_sale_add_item_icon_description">Adicionar item</string>
+
+    <string name="new_sale_empty_items_title">Nenhum item incluído ainda</string>
+    <string name="new_sale_empty_items_subtitle">Preencha o produto acima e toque em Incluir</string>
+    <string name="new_sale_empty_items_icon_description">Lista vazia</string>
+
+    <string name="new_sale_item_quantity_value_format">%1$d × %2$s</string>
+    <string name="new_sale_remove_item_description">Remover item</string>
+
+    <string name="new_sale_order_total_label">TOTAL DO PEDIDO</string>
+    <string name="new_sale_items_count_format">%1$d itens</string>
+    <string name="new_sale_units_count_format">%1$d unidades</string>
+    <string name="new_sale_cancel_button">Cancelar</string>
+    <string name="new_sale_save_button">Salvar</string>
+    <string name="new_sale_save_icon_description">Salvar venda</string>
 </resources>
