@@ -42,27 +42,28 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun HomeScreen(
     onNavigateToNewSale: () -> Unit = {},
+    onNavigateToDetail: (saleId: Long) -> Unit = {},
     viewModel: HomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.homeScreenState.collectAsStateWithLifecycle()
-    HomeScreenContent(state = state, onNavigateToNewSale = onNavigateToNewSale)
+    HomeScreenContent(
+        state = state,
+        onNavigateToNewSale = onNavigateToNewSale,
+        onNavigateToDetail = onNavigateToDetail,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HomeScreenContent(state: HomeScreenState, onNavigateToNewSale: () -> Unit = {}) {
+private fun HomeScreenContent(
+    state: HomeScreenState,
+    onNavigateToNewSale: () -> Unit = {},
+    onNavigateToDetail: (saleId: Long) -> Unit = {},
+) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.home_title)) },
-                navigationIcon = {
-                    IconButton(onClick = {}) {
-                        Icon(
-                            imageVector = Icons.Default.Menu,
-                            contentDescription = stringResource(R.string.home_menu_description),
-                        )
-                    }
-                },
             )
         },
     ) { paddingValues ->
@@ -108,7 +109,10 @@ private fun HomeScreenContent(state: HomeScreenState, onNavigateToNewSale: () ->
             }
             LazyColumn(modifier = Modifier.padding(vertical = Spacing.Section)) {
                 items(state.sales) { sale ->
-                    SingleSaleCard(sale = sale)
+                    SingleSaleCard(
+                        sale = sale,
+                        onClick = { onNavigateToDetail(sale.id) },
+                    )
                     Spacer(modifier = Modifier.height(Spacing.Item))
                 }
             }

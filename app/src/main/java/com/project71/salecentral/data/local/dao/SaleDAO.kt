@@ -32,4 +32,7 @@ interface SaleDAO {
     @Transaction
     @Query("SELECT * FROM sales WHERE id = :id")
     suspend fun getSaleWithItemsById(id: Long): SaleWithItems?
+
+    @Query("DELETE FROM sales WHERE id = :id")
+    suspend fun deleteSaleById(id: Long)
 }

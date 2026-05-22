@@ -24,4 +24,6 @@ class SaleRepositoryImpl(private val dao: SaleDAO) : SaleRepository {
     override suspend fun getSaleById(id: Long): Sale? {
         return dao.getSaleWithItemsById(id)?.toDomain()
     }
+
+    override suspend fun deleteSale(id: Long) = dao.deleteSaleById(id)
 }

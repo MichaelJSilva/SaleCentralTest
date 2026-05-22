@@ -45,6 +45,21 @@
     <string name="new_sale_save_error">Não foi possível salvar a venda. Tente novamente.</string>
     <string name="new_sale_retry_action">Tentar novamente</string>
 
+    <string name="order_detail_title">Detalhes do pedido</string>
+    <string name="order_detail_back_description">Voltar</string>
+    <string name="order_detail_delete_description">Excluir pedido</string>
+    <string name="order_detail_customer_label">CLIENTE</string>
+    <string name="order_detail_order_total_label">TOTAL DO PEDIDO</string>
+    <string name="order_detail_date_label">DATA</string>
+    <string name="order_detail_date_icon_description">Data</string>
+    <string name="order_detail_order_number_label">PEDIDO</string>
+    <string name="order_detail_order_number_icon_description">Número do pedido</string>
+    <string name="order_detail_order_number_format">#%06d</string>
+    <string name="order_detail_items_section_label">ITENS</string>
+    <string name="order_detail_items_count_label">Itens (%1$d)</string>
+    <string name="order_detail_units_label">Unidades</string>
+    <string name="order_detail_total_label">Total</string>
+
     <plurals name="home_sale_items_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d itens</item>
