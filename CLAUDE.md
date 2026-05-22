@@ -144,6 +144,7 @@ Pra alterar a paleta: editar `Color.kt` (valores) e, se mudar a estrutura semân
 
 - `app.cash.turbine:turbine` — coleta e asserção de `Flow`/`StateFlow` em testes
 - `org.jetbrains.kotlinx:kotlinx-coroutines-test` — `runTest`, `TestDispatcher`/`StandardTestDispatcher` e controle de tempo virtual para testar coroutines do `viewModelScope`. Use `Dispatchers.setMain(testDispatcher)` no `@Before` (e `resetMain()` no `@After`) pra interceptar o dispatcher Main que ViewModels usam.
+- `io.mockk:mockk` — biblioteca de mocking. Use `mockk<T>()` pra criar mocks, `every { ... } returns ...` pra stub de funções regulares, e `coEvery { ... } returns ...` pra stub de funções `suspend`. Verifique chamadas com `verify { ... }` / `coVerify { ... }`. Prefira mockar **interfaces** (Repository, UseCase) — não classes finais sem necessidade.
 
 ## Dependências (libs)
 
