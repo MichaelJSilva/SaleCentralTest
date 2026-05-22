@@ -60,6 +60,11 @@
     <string name="order_detail_units_label">Unidades</string>
     <string name="order_detail_total_label">Total</string>
 
+    <string name="order_detail_delete_dialog_title">Excluir venda?</string>
+    <string name="order_detail_delete_dialog_message">Esta ação não pode ser desfeita. A venda e todos os seus itens serão removidos.</string>
+    <string name="order_detail_delete_dialog_confirm">Excluir</string>
+    <string name="order_detail_delete_dialog_dismiss">Cancelar</string>
+
     <plurals name="home_sale_items_count">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d itens</item>

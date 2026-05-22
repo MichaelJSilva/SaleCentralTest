@@ -55,7 +55,7 @@ fun HomeScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HomeScreenContent(
+internal fun HomeScreenContent(
     state: HomeScreenState,
     onNavigateToNewSale: () -> Unit = {},
     onNavigateToDetail: (saleId: Long) -> Unit = {},

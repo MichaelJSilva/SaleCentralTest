@@ -40,10 +40,18 @@ class OrderDetailViewModel(
                 viewModelScope.launch { _effects.send(OrderDetailEffect.NavigateBack) }
 
             OrderDetailIntent.OnDeleteClick ->
+                _state.update { it.copy(isConfirmingDelete = true) }
+
+            OrderDetailIntent.OnDismissDelete ->
+                _state.update { it.copy(isConfirmingDelete = false) }
+
+            OrderDetailIntent.OnConfirmDelete -> {
+                _state.update { it.copy(isConfirmingDelete = false) }
                 viewModelScope.launch {
                     deleteSale(saleId)
                     _effects.send(OrderDetailEffect.NavigateBack)
                 }
+            }
         }
     }
 }
@@ -52,11 +60,14 @@ class OrderDetailViewModel(
 data class OrderDetailState(
     val sale: Sale? = null,
     val isLoading: Boolean = true,
+    val isConfirmingDelete: Boolean = false,
 )
 
 sealed interface OrderDetailIntent {
     data object OnBackClick : OrderDetailIntent
     data object OnDeleteClick : OrderDetailIntent
+    data object OnConfirmDelete : OrderDetailIntent
+    data object OnDismissDelete : OrderDetailIntent
 }
 
 sealed interface OrderDetailEffect {

@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.project71.salecentral.R
 import com.project71.salecentral.domain.model.Sale
 import com.project71.salecentral.domain.model.SaleItem
+import com.project71.salecentral.ui.screen.detail.components.DeleteSaleDialog
 import com.project71.salecentral.ui.screen.detail.components.OrderDetailHeaderCard
 import com.project71.salecentral.ui.screen.detail.components.OrderDetailItemRow
 import com.project71.salecentral.ui.screen.detail.components.OrderDetailTotalsCard
@@ -72,10 +73,17 @@ fun OrderDetailScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OrderDetailScreenContent(
+internal fun OrderDetailScreenContent(
     state: OrderDetailState,
     onIntent: (OrderDetailIntent) -> Unit,
 ) {
+    if (state.isConfirmingDelete) {
+        DeleteSaleDialog(
+            onConfirm = { onIntent(OrderDetailIntent.OnConfirmDelete) },
+            onDismiss = { onIntent(OrderDetailIntent.OnDismissDelete) },
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
