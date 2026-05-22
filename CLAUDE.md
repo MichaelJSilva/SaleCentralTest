@@ -57,6 +57,17 @@ feature/sales/
     local/                  // Room: dao, entities
 ```
 
+## Injeção de dependências (Koin)
+
+Stack: Koin (`io.insert-koin:koin-android` + `koin-androidx-compose`). Módulos centralizados em `di/DiModule.kt`, divididos em `dataModule`, `domainModule`, `presentationModule`.
+
+- **Toda nova adição ao `DiModule` deve usar o Kotlin DSL com referência de construtor (`::ClassName`)** — `factoryOf`, `viewModelOf`, `singleOf`. Nunca o bloco manual com `get()` quando o DSL resolver.
+  - Use cases → `factoryOf(::UseCaseName)` no `domainModule`.
+  - ViewModels → `viewModelOf(::ViewModelName)` no `presentationModule`.
+  - Singletons (providers, repositories) → `singleOf(::ClassName)` no `dataModule`.
+- **Bind de interface também é DSL**: `singleOf(::SaleRepositoryImpl) { bind<SaleRepository>() }`. Não cair em `single<SaleRepository> { SaleRepositoryImpl(get()) }` quando o DSL faz o mesmo.
+- Exceção legítima ao DSL: quando a instância exige construção não-trivial (ex.: chamar `.provide()` num builder antes de retornar). Aí mantém `single { ... }` manual.
+
 ## Design system
 
 Stack: Jetpack Compose + Material 3 (`androidx.compose.material3`).
@@ -137,8 +148,11 @@ Pra alterar a paleta: editar `Color.kt` (valores) e, se mudar a estrutura semân
 
 ## Testes
 
-- Testes de `StateFlow` devem usar a biblioteca **Turbine** (`app.cash.turbine`).
+- **Turbine se aplica a qualquer `Flow`**, não só `StateFlow`. Use `.test { awaitItem(); awaitComplete() }` pra cold Flows e `.test { ... cancelAndIgnoreRemainingEvents() }` pra hot StateFlows.
 - Funções ou fluxos que possuem mais de um estado possível (ex.: loading, sucesso, erro) devem ter um teste dedicado para cada cenário — nunca cobrir múltiplos estados em um único teste.
+- **Todo `@Test` deve ter pelo menos uma asserção que verifique comportamento.** Testes vazios ou só com `coEvery`/`mockk` sem `assert*` ou `coVerify` passam como verde sem provar nada — é pior que não ter teste, dá falsa segurança.
+- **Testes de UseCase mockam o Repository (interface), nunca o próprio UseCase.** Mockar o SUT (system under test) anula o teste — você passa a testar o mock, não o código. Padrão: `mockk<SaleRepository>()` + `UseCaseName(repository)`.
+- `Dispatchers.setMain(testDispatcher)` é necessário **somente em testes de ViewModel** (que usam `viewModelScope.launch` rodando no Main). UseCases e Repositories são suspend puros — `runTest { }` sozinho basta.
 
 ### Libs aprovadas para testes
 
