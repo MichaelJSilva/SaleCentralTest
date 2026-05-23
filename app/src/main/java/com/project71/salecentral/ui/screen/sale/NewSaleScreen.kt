@@ -92,11 +92,11 @@ fun NewSaleScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewSaleScreenContent(
+    modifier: Modifier = Modifier,
     state: NewSaleState,
     onIntent: (NewSaleScreenIntent) -> Unit,
     onNavigateBack: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
-    modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
