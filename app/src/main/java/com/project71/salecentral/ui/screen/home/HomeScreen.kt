@@ -1,11 +1,10 @@
 package com.project71.salecentral.ui.screen.home
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -36,6 +35,7 @@ import com.project71.salecentral.domain.model.Sale
 import com.project71.salecentral.domain.model.SaleItem
 import com.project71.salecentral.ui.screen.home.components.SingleSaleCard
 import com.project71.salecentral.ui.screen.home.components.TotalSalesCard
+import com.project71.salecentral.ui.theme.SalecentralTheme
 import com.project71.salecentral.ui.theme.Spacing
 import org.koin.androidx.compose.koinViewModel
 
@@ -67,60 +67,70 @@ internal fun HomeScreenContent(
             )
         },
     ) { paddingValues ->
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .padding(paddingValues)
                 .padding(horizontal = Spacing.Screen),
             verticalArrangement = Arrangement.spacedBy(Spacing.Item),
+            contentPadding = PaddingValues(bottom = Spacing.Section),
         ) {
-            TotalSalesCard(
-                total = state.totalSales,
-                salesCount = state.sales.size,
-            )
-            Button(
-                onClick = onNavigateToNewSale,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(Spacing.ButtonCorner),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                ),
-            ) {
-                Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(Modifier.width(Spacing.Item))
-                Text(stringResource(R.string.home_new_sale_button))
-            }
-            Spacer(modifier = Modifier.height(Spacing.Section))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.home_orders_section_title),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = stringResource(R.string.home_orders_section_filter),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+            item {
+                TotalSalesCard(
+                    total = state.totalSales,
+                    salesCount = state.sales.size,
                 )
             }
-            LazyColumn(modifier = Modifier.padding(vertical = Spacing.Section)) {
-                items(state.sales) { sale ->
-                    SingleSaleCard(
-                        sale = sale,
-                        onClick = { onNavigateToDetail(sale.id) },
-                    )
-                    Spacer(modifier = Modifier.height(Spacing.Item))
+            item {
+                Button(
+                    onClick = onNavigateToNewSale,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(Spacing.ButtonCorner),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                    ),
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null)
+                    Spacer(Modifier.width(Spacing.Item))
+                    Text(stringResource(R.string.home_new_sale_button))
                 }
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = Spacing.Section, bottom = Spacing.Section),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.home_orders_section_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = stringResource(R.string.home_orders_section_filter),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            items(state.sales) { sale ->
+                SingleSaleCard(
+                    sale = sale,
+                    onClick = { onNavigateToDetail(sale.id) },
+                )
             }
         }
     }
 }
 
-@Preview
+@Preview(name = "Portrait", showBackground = true)
+@Preview(
+    name = "Landscape",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape",
+)
 @Composable
 private fun HomeScreenPreview() {
     val sales = listOf(
@@ -144,11 +154,13 @@ private fun HomeScreenPreview() {
             createdAt = System.currentTimeMillis() - 24 * 60 * 60 * 1000L,
         ),
     )
-    HomeScreenContent(
-        state = HomeScreenState(
-            sales = sales,
-            totalSales = sales.sumOf { it.totalValue },
-            isLoading = false,
+    SalecentralTheme {
+        HomeScreenContent(
+            state = HomeScreenState(
+                sales = sales,
+                totalSales = sales.sumOf { it.totalValue },
+                isLoading = false,
+            )
         )
-    )
+    }
 }

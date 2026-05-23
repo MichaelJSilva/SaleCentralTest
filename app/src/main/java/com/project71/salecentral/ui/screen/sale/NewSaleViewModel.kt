@@ -31,21 +31,21 @@ class NewSaleViewModel(
     fun handleIntent(intent: NewSaleScreenIntent) {
         when (intent) {
             is NewSaleScreenIntent.OnCustomerNameChange ->
-                _state.update { it.copy(customerName = intent.value).recompute() }
+                _state.update { it.copy(customerName = intent.value).recalculateValues() }
 
             is NewSaleScreenIntent.OnProductNameChange ->
                 _state.update {
-                    it.copy(productDraft = it.productDraft.copy(name = intent.value)).recompute()
+                    it.copy(productDraft = it.productDraft.copy(name = intent.value)).recalculateValues()
                 }
 
             is NewSaleScreenIntent.OnQuantityChange ->
                 _state.update {
-                    it.copy(productDraft = it.productDraft.copy(quantity = intent.value)).recompute()
+                    it.copy(productDraft = it.productDraft.copy(quantity = intent.value)).recalculateValues()
                 }
 
             is NewSaleScreenIntent.OnUnitValueChange ->
                 _state.update {
-                    it.copy(productDraft = it.productDraft.copy(unitValue = intent.value)).recompute()
+                    it.copy(productDraft = it.productDraft.copy(unitValue = intent.value)).recalculateValues()
                 }
 
             NewSaleScreenIntent.OnAddItemClick ->
@@ -54,13 +54,13 @@ class NewSaleViewModel(
                     current.copy(
                         productDraft = ProductDraft(),
                         items = current.items + item,
-                    ).recompute()
+                    ).recalculateValues()
                 }
 
             is NewSaleScreenIntent.OnRemoveItemClick ->
                 _state.update { current ->
                     val newItems = current.items.toMutableList().also { it.removeAt(intent.index) }
-                    current.copy(items = newItems).recompute()
+                    current.copy(items = newItems).recalculateValues()
                 }
 
             NewSaleScreenIntent.OnCancelClick ->
@@ -121,8 +121,8 @@ data class ProductDraft(
     val itemTotal: Double = 0.0,
 )
 
-private fun NewSaleState.recompute(): NewSaleState {
-    val draft = productDraft.recomputeItemTotal()
+private fun NewSaleState.recalculateValues(): NewSaleState {
+    val draft = productDraft.recalculateTotal()
     return copy(
         productDraft = draft,
         orderTotal = items.sumOf { it.totalValue },
@@ -133,7 +133,7 @@ private fun NewSaleState.recompute(): NewSaleState {
     )
 }
 
-private fun ProductDraft.recomputeItemTotal(): ProductDraft {
+private fun ProductDraft.recalculateTotal(): ProductDraft {
     val q = quantity.toIntOrNull() ?: 0
     val v = unitValue.toDoubleOrNull() ?: 0.0
     return copy(itemTotal = q * v)

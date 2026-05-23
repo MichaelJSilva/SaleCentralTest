@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -128,7 +128,8 @@ fun NewSaleScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = Spacing.Screen),
+                .padding(horizontal = Spacing.Screen)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Spacing.Section),
         ) {
             CustomerField(
@@ -146,8 +147,8 @@ fun NewSaleScreenContent(
             if (state.items.isEmpty()) {
                 EmptyItemsCard()
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(Spacing.Item)) {
-                    itemsIndexed(state.items) { index, item ->
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.Item)) {
+                    state.items.forEachIndexed { index, item ->
                         SaleItemRow(
                             item = item,
                             index = index + 1,
@@ -241,7 +242,12 @@ private fun SaleItemRowPreview() {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Portrait", showBackground = true)
+@Preview(
+    name = "Landscape",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape",
+)
 @Composable
 private fun NewSaleScreenPreview() {
     SalecentralTheme {
@@ -253,7 +259,12 @@ private fun NewSaleScreenPreview() {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Portrait", showBackground = true)
+@Preview(
+    name = "Landscape",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape",
+)
 @Composable
 private fun NewSaleScreenWithItemsPreview() {
     val items = listOf(
@@ -279,7 +290,12 @@ private fun NewSaleScreenWithItemsPreview() {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Portrait", showBackground = true)
+@Preview(
+    name = "Landscape",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape",
+)
 @Composable
 private fun NewSaleScreenErrorPreview() {
     val items = listOf(
